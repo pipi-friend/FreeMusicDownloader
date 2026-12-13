@@ -1,5 +1,0 @@
-('d:\\python\\python39\\lib\\site-packages\\dill-0.3.4-py3.9.egg',
- None,
- {'*.cp39-win_amd64.pyd', '*.pyd', '*.pyw', '*.pyc', 'EGG-INFO', '*.py'},
- 'DATA',
- [])

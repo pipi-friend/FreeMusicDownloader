@@ -1,12 +1,12 @@
+import ctypes
+ctypes.windll.kernel32.SetConsoleTitleW("FreeMusicDownloader")
 import logging
 from rich.logging import RichHandler
 from download import solo,solo_singer,due,due_singer
 import requests as r
 import subprocess
 from art import *
-import ctypes
 
-ctypes.windll.kernel32.SetConsoleTitleW("FreeMusicDownloader")
 def run_quiet(cmd: str) -> bool:
     result = subprocess.run(
         cmd,
@@ -26,28 +26,28 @@ running = False
 platform = 'bilibili'
 logging.info('There is a creeper!')
 logging.info('正在检查环境变量ing')
-if run_quiet('ffmpeg -version'):
-    running = True
-    errors = 0
+# if run_quiet('ffmpeg -version'):
+running = True
+errors = 0
     # logging.info('真棒,环境正常!')
-    logging.info('初始化完成！')
-    logging.info('正在检查服务器连接状态...')
-    healthy = r.get('https://music.op.wiki/health')
-    if healthy.status_code == 200:
-        logging.info('连接正常！')
-        tprint('FreeMusicDownloader')
-        print('——————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————')
-        print('FreeMusicDownloader是一个免费的开源项目,用于从不同音源快速下载音乐， 不涉及版权问题。我们使用了https://music.op.wiki/的api请支持原作者')
-        print('——————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————')
-    else:
-        logging.error('连接失败，返回为'+healthy.status_code)
-        running = False
-        input()
-
+logging.info('初始化完成！')
+logging.info('正在检查服务器连接状态...')
+healthy = r.get('https://music.op.wiki/health')
+if healthy.status_code == 200:
+    logging.info('连接正常！')
+    tprint('FreeMusicDownloader')
+    print('——————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————')
+    print('FreeMusicDownloader是一个免费的开源项目,用于从不同音源快速下载音乐， 不涉及版权问题。我们使用了https://music.op.wiki/的api请支持原作者')
+    print('——————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————')
 else:
-    logging.warning('你没有安装ffmpeg框架,或是已经安装但未添加到环境变量？')
-    logging.warning('请先下载ffmpeg并将他加入系统环境变量https://www.bilibili.com/video/BV1qw4m1d7hx/?spm_id_from=333.337.search-card.all.click')
+    logging.error('连接失败，返回为'+healthy.status_code)
+    running = False
     input()
+
+# else:
+#     logging.warning('你没有安装ffmpeg框架,或是已经安装但未添加到环境变量？')
+#     logging.warning('请先下载ffmpeg并将他加入系统环境变量https://www.bilibili.com/video/BV1qw4m1d7hx/?spm_id_from=333.337.search-card.all.click')
+#     input()
 
 
 while running:
